@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulaş Ardıl Baran</title>
+<meta name="description" content="Ulaş Ardıl Baran — Trinity College Dublin'de HPC yüksek lisans öğrencisi; Orsuun ve Günsel'in geliştiricisi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0F12; --bg-2:#14161A; --card:#181A1F; --line:#2A2D35;
+  --text:#F2F3F5; --muted:#8B8F99; --accent:#B8F35A; --accent-ink:#10140A;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.22;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.mono{font-family:var(--mono)}
+.accent{color:var(--accent)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(14,15,18,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;font-family:var(--mono);font-size:14px}
+.logo{color:var(--accent);font-weight:500}
+.logo::after{content:"_";animation:blink 1.1s steps(1) infinite}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--muted);transition:color .15s}
+.nav ul a:hover{color:var(--text)}
+.nav ul a::before{content:"/";color:var(--line);margin-right:4px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* hero */
+.hero{padding-block:48px 64px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.line{display:block;overflow:hidden;padding:.06em 0 .14em;margin-bottom:-.14em}
+.line>span{display:block;transform:translateY(115%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.line:nth-child(2)>span{animation-delay:.12s}
+.line:nth-child(3)>span{animation-delay:.24s;color:var(--bg);-webkit-text-stroke:4px var(--accent);paint-order:stroke fill}
+.tag{font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.015em;line-height:1.25;margin:0 0 12px}
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:end}
+.orb canvas{width:100%;height:100%;display:block}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:44px}
+.b{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;grid-column:span 3;transition:transform .2s,border-color .2s}
+a.b:hover{transform:translateY(-3px);border-color:var(--muted)}
+.b small{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.b strong{font-size:20px;font-weight:500;letter-spacing:-.01em}
+.b .arr{position:absolute;top:18px;right:20px;font-size:20px;transition:transform .2s}
+a.b:hover .arr{transform:translate(3px,-3px)}
+.b3{grid-column:span 4}
+.b-main{grid-column:span 7;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+a.b-main:hover{border-color:#fff}
+.b-main small{color:#3c4a1c}
+.b-main strong{font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.b-mail{grid-column:span 5}
+.b-mail a{font-family:var(--mono);font-size:clamp(15px,1.7vw,19px);color:var(--accent);word-break:break-all}
+.copy{position:absolute;top:14px;right:14px;font:500 12.5px var(--mono);color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.copy:hover{color:var(--text);border-color:var(--muted)}
+.b::after,.proj::after,.skill::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(184,243,90,.13),transparent 70%)}
+.b-main::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.45),transparent 70%)}
+.b:hover::after,.proj:hover::after,.skill:hover::after{opacity:1}
+.proj,.skill{position:relative;overflow:hidden}
+.marquee{overflow:hidden;border-top:1px solid var(--line);padding:22px 0;position:relative;z-index:1}
+.track{display:flex;gap:48px;width:max-content;animation:slide 32s linear infinite;font-family:var(--mono);font-size:15px;color:var(--muted);white-space:nowrap}
+.track span::before{content:"✦";color:var(--accent);margin-right:48px}
+.motion{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.motion:hover{color:var(--text)}
+body.paused .cursor{display:none}
+body.paused .track,body.paused .logo::after{animation-play-state:paused}
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:30}
+.cursor{position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s;mix-blend-mode:difference}
+.cursor.on{opacity:1}
+.cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(184,243,90,.25)}
+.orb{will-change:transform}
+.kin{overflow:hidden;border-top:1px solid var(--line);padding:30px 0 14px;position:relative;z-index:1}
+.kin div{white-space:nowrap;font-weight:700;font-size:clamp(64px,12vw,170px);line-height:1;letter-spacing:-.04em;color:var(--bg);-webkit-text-stroke:2px #3A3E48;paint-order:stroke fill;will-change:transform}
+.kin.hot div{-webkit-text-stroke-color:var(--accent)}
+.shot{position:relative;height:210px;margin:-26px -26px 22px;border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden;
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}
+.proj.wide .shot{height:320px}
+.win{position:absolute;left:9%;right:9%;top:15%;bottom:-12%;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:38px 18px 0;transform:translateY(calc(var(--sy,0)*1px));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.proj:hover .win{transform:translateY(calc(var(--sy,0)*1px - 12px)) scale(1.025)}
+.win::before{content:"";position:absolute;top:14px;left:16px;width:8px;height:8px;border-radius:50%;background:#FF6B5E;box-shadow:14px 0 #F5C04E,28px 0 var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:2.5%;height:78%}
+.bars i{flex:1;height:var(--h);background:var(--accent);border-radius:5px 5px 0 0;opacity:calc(.3 + var(--i)*.07);transform-origin:bottom;transform:scaleY(.12);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms + .2s)}
+.proj.in .bars i{transform:none}
+.bub{width:max-content;max-width:70%;padding:8px 12px;border-radius:12px;font:12px var(--mono);margin-bottom:8px;background:var(--bg-2);border:1px solid var(--line);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*160ms + .25s)}
+.bub.me{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.proj.in .bub{opacity:1;transform:none}
+.code i{display:block;height:8px;border-radius:4px;background:#3A3E48;margin:0 0 10px var(--l,0);width:var(--w);transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms + .2s)}
+.code i.a{background:var(--accent)}
+.proj.in .code i{transform:none}
+.badge{position:absolute;right:16px;top:12px;font:700 11px var(--mono);background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:6px}
+.cli{margin:0;font:12.5px/1.9 var(--mono);color:#C9CCD3;white-space:pre}
+.phone{position:absolute;left:50%;top:10%;width:132px;height:270px;margin-left:-66px;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:28px 10px 0;transform:translateY(calc(var(--sy,0)*1px)) rotate(-7deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.proj:hover .phone{transform:translateY(calc(var(--sy,0)*1px - 12px)) rotate(0deg)}
+.phone i{display:block;height:38px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);margin-bottom:8px}
+.phone i:first-child{background:var(--accent);border-color:var(--accent);height:64px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:210px;margin:0 auto}
+.tiles i{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--bg-2);transform:scale(.5);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;transition-delay:calc(var(--i)*45ms + .2s)}
+.tiles i.a{background:var(--accent);border-color:var(--accent)}
+.tiles i.m{background:#3A3E48}
+.proj.in .tiles i{transform:none;opacity:1}
+@keyframes rise{to{transform:none}}
+@keyframes slide{to{transform:translateX(-50%)}}
+.prompt{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 22px}
+.prompt b{color:var(--accent);font-weight:500}
+h1{font-size:clamp(54px,10vw,128px);line-height:.92;letter-spacing:-.05em;font-weight:700;margin:0 0 30px}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:15px;padding:13px 22px;border-radius:10px;border:1px solid var(--line);transition:transform .15s,border-color .15s,background .15s;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{transform:translateY(-2px);border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.primary:hover{background:#c9ff6e}
+.status{margin-top:36px;display:flex;gap:36px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.status span b{color:var(--text);font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;box-shadow:0 0 0 4px rgba(184,243,90,.15)}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+.label{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 12px}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;line-height:1.1;margin:0 0 44px;font-weight:700}
+
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.about p{margin:0 0 18px;color:#C9CCD3}
+.term{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:13.5px}
+.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.term-bar i:first-child{background:#FF6B5E}.term-bar i:nth-child(2){background:#F5C04E}.term-bar i:nth-child(3){background:var(--accent)}
+.term pre{margin:0;padding:18px;white-space:pre-wrap;line-height:1.8;color:#C9CCD3;font:inherit}
+.term .k{color:var(--muted)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skill h3{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--muted);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:var(--mono);font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2)}
+
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:12px}
+.proj h3{font-size:25px;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.proj p{color:var(--muted);margin:0 0 22px;font-size:16px}
+.proj .tags{margin-bottom:24px}
+.proj-links{margin-top:auto;display:flex;gap:20px;font-family:var(--mono);font-size:14px}
+.proj-links a{color:var(--accent)}
+.proj-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.proj.wide{grid-column:1/-1}
+
+.xp{display:grid;gap:0}
+.xp-row{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.xp-row:first-child{border-top:0;padding-top:0}
+.xp-row time{font-family:var(--mono);font-size:13.5px;color:var(--muted);padding-top:4px}
+.xp-row h3{margin:0 0 4px;font-size:20px;font-weight:500}
+.xp-row h3 b{font-weight:500}
+.xp-row h3 span{color:var(--accent)}
+.xp-row p{margin:0;color:var(--muted);font-size:16px}
+
+.contact{text-align:left}
+.contact h2{font-size:clamp(38px,6.4vw,76px);max-width:14ch;margin-bottom:30px}
+.mail{font-family:var(--mono);font-size:clamp(18px,2.6vw,26px);color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:4px}
+.socials{display:flex;gap:26px;margin-top:44px;font-family:var(--mono);font-size:14px;color:var(--muted);flex-wrap:wrap}
+.socials a:hover{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes blink{50%{opacity:0}}
+
+@media (max-width:820px){
+  .nav ul{display:none}
+  .hero{padding-block:32px 56px}
+  .hero-grid{grid-template-columns:1fr}
+  .orb{max-width:230px;justify-self:start;order:-1}
+  .b{grid-column:span 6}
+  .b-main,.b-mail,.b3:last-child{grid-column:span 12}
+  .about{grid-template-columns:1fr;gap:32px}
+  .projects{grid-template-columns:1fr}
+  .xp-row{grid-template-columns:1fr;gap:6px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .logo::after,.track,.line>span{animation:none}
+  .line>span{transform:none}
+  .btn,.proj{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">~/ardilobarano</a>
+    <ul>
+      <li><a href="#about" data-i18n="nav.about"></a></li>
+      <li><a href="#projects" data-i18n="nav.projects"></a></li>
+      <li><a href="#experience" data-i18n="nav.experience"></a></li>
+      <li><a href="#contact" data-i18n="nav.contact"></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="prompt"><b>$</b> whoami <span id="typed"></span></p>
+        <h1><span class="line"><span>Ulaş</span></span><span class="line"><span>Ardıl</span></span><span class="line"><span>Baran</span></span></h1>
+        <p class="tag" data-i18n-html="hero.title"></p>
+        <p class="lead" data-i18n="hero.lead"></p>
+      </div>
+      <div class="orb" aria-hidden="true"><canvas id="orb"></canvas></div>
+    </div>
+    <div class="bento">
+      <a class="b b-main" href="#projects"><small>01 — <span data-i18n="nav.projects"></span></small><strong data-i18n="hero.cta1"></strong><span class="arr">↗</span></a>
+      <div class="b b-mail"><small data-i18n="hero.mail"></small><a href="mailto:uardilbaran@gmail.com" id="mail">uardilbaran@gmail.com</a><button type="button" class="copy" id="copy" aria-live="polite"></button></div>
+      <a class="b b3" href="https://github.com/ardilobarano" target="_blank" rel="noopener"><small>/ardilobarano</small><strong>GitHub</strong><span class="arr">↗</span></a>
+      <a class="b b3" href="https://www.linkedin.com/in/ulasardilbaran" target="_blank" rel="noopener"><small>/in/ulasardilbaran</small><strong>LinkedIn</strong><span class="arr">↗</span></a>
+      <a class="b b3" href="https://gunsel.app" target="_blank" rel="noopener"><small data-i18n="hero.gunsel"></small><strong>gunsel.app</strong><span class="arr">↗</span></a>
+    </div>
+    <div class="status">
+      <span><i class="dot"></i><b>M.Sc. HPC @ Trinity College Dublin</b></span>
+      <span><span data-i18n="status.loc"></span>: <b data-i18n="status.locv"></b></span>
+      <span><span data-i18n="status.focus"></span>: <b>C/C++ · C# · TypeScript</b></span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="label">01 — <span data-i18n="nav.about"></span></p>
+      <h2 data-i18n="about.title"></h2>
+      <div class="about reveal">
+        <div>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+        </div>
+        <div class="term" aria-hidden="true">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="accent">$</span> cat profil.json
+{
+  <span class="k">"isim"</span>: "Ulaş Ardıl Baran",
+  <span class="k">"okul"</span>: "Trinity College Dublin",
+  <span class="k">"program"</span>: "M.Sc. HPC",
+  <span class="k">"konum"</span>: "Dublin, IE",
+  <span class="k">"diller"</span>: ["tr","ku","en","fr","de"],
+  <span class="k">"solo_proje"</span>: <span class="accent">2</span>
+}</pre>
+        </div>
+      </div>
+
+      <div class="skills reveal" style="margin-top:56px">
+        <div class="skill"><h3>// <span data-i18n="skills.langs"></span></h3><div class="tags"><span>Python</span><span>C/C++</span><span>C#</span><span>TypeScript</span><span>Java</span><span>SQL</span></div></div>
+        <div class="skill"><h3>// <span data-i18n="skills.stack"></span></h3><div class="tags"><span>ASP.NET Core</span><span>Next.js</span><span>Unity</span><span>PostgreSQL</span><span>SignalR</span></div></div>
+        <div class="skill"><h3>// <span data-i18n="skills.tools"></span></h3><div class="tags"><span>Git</span><span>Docker</span><span>GitHub Actions</span><span>Unix/Linux</span><span>Netmiko</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="kin" aria-hidden="true"><div data-kin="nav.projects" data-dir="1"></div></div>
+
+  <section id="projects">
+    <div class="wrap">
+      <p class="label">02 — <span data-i18n="nav.projects"></span></p>
+      <h2 data-i18n="projects.title"></h2>
+      <div class="projects">
+        <article class="proj wide reveal">
+          <div class="proj-top"><span>01</span><span>2026 —</span></div>
+          <h3 data-i18n="p1.name"></h3>
+          <p data-i18n="p1.desc"></p>
+          <div class="tags"><span>Unity</span><span>C#</span><span>ASP.NET Core 8</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span></div>
+          <div class="proj-links"><a href="https://github.com/ardilobarano/orsuun" target="_blank" rel="noopener" data-i18n="links.code"></a></div>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-top"><span>02</span><span>2026 —</span></div>
+          <h3 data-i18n="p2.name"></h3>
+          <p data-i18n="p2.desc"></p>
+          <div class="tags"><span>Next.js</span><span>TypeScript</span><span>HMAC</span><span>Spotify API</span><span>TMDB</span></div>
+          <div class="proj-links"><a href="https://gunsel.app" target="_blank" rel="noopener" data-i18n="links.live"></a><a href="https://github.com/ardilobarano/gunsel" target="_blank" rel="noopener" data-i18n="links.code"></a></div>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-top"><span>03</span><span data-i18n="p3.top"></span></div>
+          <h3 data-i18n="p3.name"></h3>
+          <p data-i18n="p3.desc"></p>
+          <div class="tags"><span>WIP</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="label">03 — <span data-i18n="nav.experience"></span></p>
+      <h2 data-i18n="xp.title"></h2>
+      <div class="xp reveal">
+        <div class="xp-row"><time data-i18n="xp1.date"></time><div><h3><b data-i18n="xp1.role"></b> <span>@ Trinity College Dublin</span></h3><p data-i18n="xp1.desc"></p></div></div>
+        <div class="xp-row"><time data-i18n="xp2.date"></time><div><h3><b data-i18n="xp2.role"></b> <span>@ SOFT Business Solutions</span></h3><p data-i18n="xp2.desc"></p></div></div>
+        <div class="xp-row"><time data-i18n="xp3.date"></time><div><h3><b data-i18n="xp3.role"></b> <span>@ Beko</span></h3><p data-i18n="xp3.desc"></p></div></div>
+        <div class="xp-row"><time data-i18n="xp4.date"></time><div><h3><b data-i18n="xp4.role"></b> <span>@ Scale AI</span></h3><p data-i18n="xp4.desc"></p></div></div>
+        <div class="xp-row"><time data-i18n="xp5.date"></time><div><h3><b data-i18n="xp5.role"></b> <span>@ Koç University</span></h3><p data-i18n="xp5.desc"></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="kin hot" aria-hidden="true"><div data-kin="nav.contact" data-dir="-1"></div></div>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <p class="label">04 — <span data-i18n="nav.contact"></span></p>
+      <h2 data-i18n-html="contact.title"></h2>
+      <a class="mail" href="mailto:uardilbaran@gmail.com">uardilbaran@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/ardilobarano" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ulasardilbaran" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://gunsel.app" target="_blank" rel="noopener">gunsel.app ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Ulaş Ardıl Baran</span>
+    <button type="button" class="motion" id="motion"></button>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  tr: {
+    "nav.about":"hakkımda","nav.projects":"projeler","nav.experience":"deneyim","nav.contact":"iletişim",
+    "typed":"hpc öğrencisi · geliştirici",
+    "hero.title":'Matematikten <span class="accent">yüksek performanslı</span> yazılıma.',
+    "hero.lead":"Merhaba, ben Ulaş. Trinity College Dublin'de Yüksek Performanslı Hesaplama yüksek lisansı yapıyorum; bir yandan da tek başıma oyunlar ve web ürünleri geliştirip yayına alıyorum.",
+    "hero.cta1":"Projelere göz at","hero.mail":"e-posta","hero.gunsel":"günlük bulmacalar","copy":"kopyala","copied":"kopyalandı ✓","motion.pause":"❚❚ hareketi durdur","motion.play":"▶ hareketi başlat",
+    "status.loc":"konum","status.locv":"Dublin, İrlanda","status.focus":"odak",
+    "about.title":"Kısaca ben",
+    "about.p1":"Koç Üniversitesi'nde tam burslu olarak Matematik ve Bilgisayar Mühendisliği çift anadalını bitirdim, Vehbi Koç Onur Ödülü aldım. Şimdi Trinity College Dublin'de HPC yüksek lisansındayım: CUDA ile GPU programlama, paralel sistemler ve sayısal yöntemler üzerine çalışıyorum.",
+    "about.p2":"Okul dışında ürün çıkarmayı seviyorum. Orsuun'u ve Günsel'i tasarımından sunucusuna, testinden yayına almasına kadar tek başıma geliştirdim. Stajlarımda ASP.NET Core ile backend, Python ile ağ otomasyonu yaptım; Scale AI'da yapay zekâ modellerinin yazdığı kodu inceledim.",
+    "about.p3":"Türkçe ve Kürtçe ana dilim; İngilizce (IELTS 7.5), Fransızca (C1) ve biraz Almanca konuşuyorum. Galatasaray Lisesi'nde öğrenci meclisi başkanlığı yaptım, Trinity'de sınıf temsilcisiyim.",
+    "skills.langs":"diller","skills.stack":"çatılar","skills.tools":"araçlar",
+    "projects.title":"Seçilmiş işler",
+    "p1.name":"Orsuun: War of Banners","p1.desc":"iOS ve Android için tek başıma geliştirdiğim çevrimiçi idle RPG. İstemci Unity (C#) ile yazıldı; ASP.NET Core 8 ve PostgreSQL üzerindeki sunucu, istemcide oynanan savaşları baştan oynatıp sonucu doğruluyor. Parti, lonca, sohbet, takas ve satır kilitli işlemlerle çalışan bir oyuncu pazarı var. 349 birim testi, Docker ve GitHub Actions ile dağıtım, 6 dil.",
+    "p2.name":"Günsel","p2.desc":"Her gün yenilenen sekiz Türkçe bulmaca oyunu: kelime, müzik, film ve coğrafya. Cevaplar sunucuda kontrol ediliyor, ilerleme HMAC imzalı token'larla tutuluyor. İçerik TDK sözlüğü, Spotify, TMDB ve Natural Earth verilerinden üretilip doğrulanıyor.",
+    "p3.top":"şimdi","p3.name":"Yeni proje","p3.desc":"Şu an üzerinde çalıştığım proje. Ayrıntılar yakında burada.",
+    "links.live":"canlı ↗","links.code":"kaynak kod ↗",
+    "xp.title":"Deneyim ve eğitim",
+    "xp1.date":"Eyl 2026 — Eyl 2027","xp1.role":"M.Sc. Yüksek Performanslı Hesaplama","xp1.desc":"CUDA ile GPU programlama, HPC donanımı ve mimarisi, sayısal yöntemler, makine öğrenmesi. Sınıf temsilcisi.",
+    "xp2.date":"Ağu — Eyl 2025","xp2.role":"Yazılım Stajyeri","xp2.desc":"ASP.NET Core ile sürüm yönetim sistemi için backend özellikleri ve API geliştirdim, SignalR entegre ettim; güncellemeleri API'den çekip kurulumu otomatikleştiren bir Windows servisi yazdım.",
+    "xp3.date":"Tem — Ağu 2024","xp3.role":"Network Stajyeri","xp3.desc":"Netmiko ve Paramiko ile Python ağ otomasyon betiklerini geliştirdim, LAN yapılandırmasını otomatikleştiren bir Streamlit arayüzü yaptım; Cisco Catalyst switch'lerde test, VLAN ve güvenlik duvarı politikaları.",
+    "xp4.date":"Eyl 2023 — Oca 2024","xp4.role":"AI Code Reviewer (RLHF)","xp4.desc":"Yapay zekâ ajanlarının Python, C ve Java görevlerindeki çıktılarını inceleyip düzelttim; doğruluk, hata ve akıl yürütme üzerine geri bildirim yazdım.",
+    "xp5.date":"Eyl 2020 — Haz 2026","xp5.role":"B.Sc. Matematik · Bilgisayar Mühendisliği çift anadal","xp5.desc":"Tam burs. Vehbi Koç Onur Ödülü.",
+    "contact.title":'Birlikte bir şey <span class="accent">yapalım.</span>'
+  },
+  en: {
+    "nav.about":"about","nav.projects":"projects","nav.experience":"experience","nav.contact":"contact",
+    "typed":"hpc student · developer",
+    "hero.title":'From mathematics to <span class="accent">high-performance</span> software.',
+    "hero.lead":"Hi, I'm Ulaş. I'm doing an M.Sc. in High Performance Computing at Trinity College Dublin, and on the side I build and ship games and web products on my own.",
+    "hero.cta1":"Browse the work","hero.mail":"email","hero.gunsel":"daily puzzles","copy":"copy","copied":"copied ✓","motion.pause":"❚❚ pause motion","motion.play":"▶ play motion",
+    "status.loc":"location","status.locv":"Dublin, Ireland","status.focus":"focus",
+    "about.title":"A bit about me",
+    "about.p1":"I completed a double major in Mathematics and Computer Engineering at Koç University on a full scholarship, and received the Vehbi Koç Honor Award. I'm now in the HPC master's at Trinity College Dublin, working on GPU programming with CUDA, parallel systems and numerical methods.",
+    "about.p2":"Outside of class I like shipping things. I built Orsuun and Günsel solo, from design and backend to testing and deployment. In my internships I did backend work in ASP.NET Core and network automation in Python; at Scale AI I reviewed code written by AI models.",
+    "about.p3":"Turkish and Kurdish are my native languages; I also speak English (IELTS 7.5), French (C1) and some German. I was student council president at Galatasaray High School and I'm class representative at Trinity.",
+    "skills.langs":"languages","skills.stack":"frameworks","skills.tools":"tools",
+    "projects.title":"Selected work",
+    "p1.name":"Orsuun: War of Banners","p1.desc":"A cross-platform (iOS/Android) online idle RPG I developed solo. The client is built in Unity (C#); a server-authoritative ASP.NET Core 8 and PostgreSQL backend replays client battles to verify their outcomes. Parties, guilds, chat, trading and a player marketplace on row-locked transactions. 349 unit tests, deployed with Docker and GitHub Actions, localized into 6 languages.",
+    "p2.name":"Günsel","p2.desc":"Eight Turkish daily puzzle games across words, music, film and geography. Answers are checked server-side and progress is kept in HMAC-signed tokens. Content is generated and validated from the TDK dictionary, Spotify, TMDB and Natural Earth.",
+    "p3.top":"now","p3.name":"New project","p3.desc":"What I'm working on right now. Details coming here soon.",
+    "links.live":"live ↗","links.code":"source ↗",
+    "xp.title":"Experience & education",
+    "xp1.date":"Sep 2026 — Sep 2027","xp1.role":"M.Sc. High Performance Computing","xp1.desc":"GPU programming with CUDA, HPC hardware and architecture, numerical methods, machine learning. Class representative.",
+    "xp2.date":"Aug — Sep 2025","xp2.role":"Software Intern","xp2.desc":"Developed backend features and API controllers for a version management system in ASP.NET Core, integrated SignalR, and built a Windows service that fetches updates from the API and automates installation.",
+    "xp3.date":"Jul — Aug 2024","xp3.role":"Network Intern","xp3.desc":"Improved Python network automation scripts with Netmiko and Paramiko, built a Streamlit interface to automate LAN configuration; testing on Cisco Catalyst switches, VLAN segmentation and firewall policies.",
+    "xp4.date":"Sep 2023 — Jan 2024","xp4.role":"AI Code Reviewer (RLHF)","xp4.desc":"Reviewed and corrected AI agent outputs on Python, C and Java tasks, writing feedback on correctness, bugs and reasoning quality.",
+    "xp5.date":"Sep 2020 — Jun 2026","xp5.role":"B.Sc. Mathematics · double major in Computer Engineering","xp5.desc":"Full scholarship. Vehbi Koç Honor Award.",
+    "contact.title":'Let\'s build something <span class="accent">together.</span>'
+  }
+};
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let typeTimer;
+
+function typeText(text){
+  const el = document.getElementById('typed');
+  clearInterval(typeTimer);
+  const prefix = '→ ';
+  if (reduceMotion){ el.textContent = prefix + text; return; }
+  let i = 0; el.textContent = prefix;
+  typeTimer = setInterval(() => {
+    el.textContent = prefix + text.slice(0, ++i);
+    if (i >= text.length) clearInterval(typeTimer);
+  }, 45);
+}
+
+function setLang(lang){
+  const d = I18N[lang] || I18N.tr;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = d[el.dataset.i18n] ?? ''; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = d[el.dataset.i18nHtml] ?? ''; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  typeText(d.typed);
+  curLang = lang;
+  document.querySelectorAll('[data-kin]').forEach(el => { el.textContent = Array(10).fill(d[el.dataset.kin].toLocaleUpperCase(lang)).join(' ✦ '); });
+  document.getElementById('copy').textContent = d.copy;
+  updateMotionLabel();
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+
+let curLang = 'tr', paused = reduceMotion, running = false;
+const motionBtn = document.getElementById('motion');
+function updateMotionLabel(){ motionBtn.textContent = I18N[curLang][paused ? 'motion.play' : 'motion.pause']; }
+
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) {}
+setLang(saved || 'tr');
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+document.getElementById('track').innerHTML = Array(2).fill(['Python','C++','C#','TypeScript','ASP.NET Core','Next.js','Unity','PostgreSQL','Docker','Linux']).flat().map(t => '<span>' + t + '</span>').join('');
+
+document.getElementById('copy').addEventListener('click', async e => {
+  const d = I18N[curLang];
+  try { await navigator.clipboard.writeText(document.getElementById('mail').textContent); document.getElementById('copy').textContent = d.copied; }
+  catch (err) { return; }
+  setTimeout(() => { document.getElementById('copy').textContent = I18N[curLang].copy; }, 1600);
+});
+
+document.querySelectorAll('.b,.proj,.skill').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+(function orb(){
+  const cv = document.getElementById('orb'), cx = cv.getContext('2d');
+  const N = 1300, pts = [];
+  for (let i = 0; i < N; i++){ const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963; pts.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  let W = 0, H = 0, dpr = 1, t = 0, tx = 0, ty = 0, rx = 0, ry = 0;
+  function size(){ dpr = Math.min(window.devicePixelRatio || 1, 2); const b = cv.getBoundingClientRect(); W = cv.width = Math.round(b.width * dpr); H = cv.height = Math.round(b.height * dpr); draw(); }
+  function draw(){
+    cx.clearRect(0, 0, W, H);
+    rx += (ty - rx) * .06; ry += (tx - ry) * .06;
+    const a = t * .0045 + ry, b = .35 + rx * .7, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), R = W * .34;
+    for (const p of pts){
+      const w = 1 + .09 * Math.sin(p[1] * 7 + t * .035) * Math.cos(p[0] * 4 - t * .02);
+      const x = p[0] * w, y = p[1] * w, z = p[2] * w;
+      const x1 = x * ca + z * sa, z1 = z * ca - x * sa, y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;
+      const d = (z2 + 1.1) / 2.2, f = 1 + z2 * .22, sz = (.5 + 1.7 * d) * dpr;
+      cx.fillStyle = 'rgba(184,243,90,' + (.08 + .92 * d * d).toFixed(3) + ')';
+      cx.fillRect(W / 2 + x1 * R * f, H / 2 + y1 * R * f, sz, sz);
+    }
+  }
+  function tick(){ if (paused){ running = false; return; } t++; draw(); requestAnimationFrame(tick); }
+  window.startOrb = () => { if (!running && !paused){ running = true; requestAnimationFrame(tick); } };
+  window.addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 1.4; ty = (e.clientY / innerHeight - .5) * 1.1; });
+  new ResizeObserver(size).observe(cv);
+  size(); startOrb();
+})();
+
+motionBtn.addEventListener('click', () => {
+  paused = !paused;
+  document.body.classList.toggle('paused', paused);
+  updateMotionLabel();
+  startOrb();
+});
+if (paused) document.body.classList.add('paused');
+
+const bars = [38,62,45,80,58,92,70,100,84].map((h, i) => '<i style="--h:' + h + '%;--i:' + i + '"></i>').join('');
+const code = [[40,0,1],[62,14],[48,14],[30,28,1],[55,28],[36,14],[22,0]].map((c, i) => '<i class="' + (c[2] ? 'a' : '') + '" style="--w:' + c[0] + '%;--l:' + c[1] + 'px;--i:' + i + '"></i>').join('');
+const SHOTS = [
+  '<div class="win" style="left:46%;right:6%"><span class="badge">replay ✓</span><div class="code">' + code + '</div></div><div class="phone" style="left:26%"><i></i><i></i><i></i><i></i></div>',
+  '<div class="win"><div class="tiles">' + [0,2,1,0,2,1,1,2,0,1,1,1,1,1,1].map((v, i) => '<i class="' + ['', 'm', 'a'][v] + '" style="--i:' + i + '"></i>').join('') + '</div></div>',
+  '<div class="win"><pre class="cli"><span class="accent">$</span> git commit -m "wip"\n<span class="accent">$</span> git push\n<span class="k" style="color:var(--muted)">… coming soon</span></pre></div>',
+  '<div class="win"><div class="bub" style="--i:0">analyze</div><div class="bub me" style="--i:1">model → MILP</div><div class="bub" style="--i:2">solve</div><div class="bub me" style="--i:3">optimal ✓</div></div>',
+  '<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%"><path d="M30 130 Q150 -40 270 130" fill="none" stroke="#B8F35A" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="198" cy="59" r="9" fill="#B8F35A"/><rect x="252" y="100" width="34" height="34" rx="4" fill="none" stroke="#5A5F6B" stroke-width="2"/><path d="M14 140 L30 116 L46 140" fill="none" stroke="#8B8F99" stroke-width="2"/></svg>'
+];
+const projs = [...document.querySelectorAll('.proj')];
+projs.forEach((el, i) => {
+  const d = document.createElement('div'); d.className = 'shot'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = SHOTS[i % SHOTS.length]; el.prepend(d);
+  el.addEventListener('pointermove', e => {
+    if (paused || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = 'perspective(1000px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateY(-4px)';
+  });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+document.querySelectorAll('section h2, section .label').forEach(el => el.classList.add('reveal'));
+
+const orbEl = document.querySelector('.orb'), kins = [...document.querySelectorAll('[data-kin]')], shots = [...document.querySelectorAll('.shot')];
+let scrollQueued = false;
+function onScroll(){
+  scrollQueued = false;
+  const sy = window.scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+  document.documentElement.style.setProperty('--p', max > 0 ? (sy / max).toFixed(4) : 0);
+  if (paused) return;
+  if (sy < vh * 1.2){ const k = Math.min(sy / vh, 1); orbEl.style.transform = 'translateY(' + (sy * .22).toFixed(1) + 'px) scale(' + (1 + k * .35).toFixed(3) + ')'; orbEl.style.opacity = (1 - k * .85).toFixed(3); }
+  kins.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.top < vh && r.bottom > 0){ const dir = +el.dataset.dir; el.style.transform = 'translateX(' + ((dir > 0 ? 0 : -vh * .6) + (r.top - vh) * .45 * dir).toFixed(1) + 'px)'; } });
+  shots.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) el.style.setProperty('--sy', ((r.top + r.height / 2 - vh / 2) * -.07).toFixed(1)); });
+}
+window.addEventListener('scroll', () => { if (!scrollQueued){ scrollQueued = true; requestAnimationFrame(onScroll); } }, {passive:true});
+window.addEventListener('resize', onScroll);
+onScroll();
+
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion){
+  const c = document.querySelector('.cursor'); let cxp = 0, cyp = 0, mx = 0, my = 0;
+  window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; c.classList.add('on'); c.classList.toggle('big', !!e.target.closest('a,button')); });
+  document.addEventListener('pointerleave', () => c.classList.remove('on'));
+  (function follow(){ cxp += (mx - cxp) * .2; cyp += (my - cyp) * .2; c.style.transform = 'translate(' + cxp.toFixed(1) + 'px,' + cyp.toFixed(1) + 'px)'; requestAnimationFrame(follow); })();
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+if ('IntersectionObserver' in window && !reduceMotion){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
