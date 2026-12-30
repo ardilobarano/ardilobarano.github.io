@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ulaş Ardıl Baran</title>
-<meta name="description" content="Ulaş Ardıl Baran: Trinity College Dublin'de HPC yüksek lisans öğrencisi. Orsuun ve Günsel'in geliştiricisi.">
+<meta name="description" content="Ulaş Ardıl Baran: M.Sc. HPC student at Trinity College Dublin. Developer of Orsuun and Günsel.">
 <link rel="canonical" href="https://ulasardilbaran.com/">
 <meta name="theme-color" content="#120C0A">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ulasardilbaran.com/">
 <meta property="og:site_name" content="Ulaş Ardıl Baran">
 <meta property="og:title" content="Ulaş Ardıl Baran">
-<meta property="og:description" content="Trinity College Dublin'de HPC yüksek lisans öğrencisi. Orsuun ve Günsel'in geliştiricisi.">
+<meta property="og:description" content="M.Sc. HPC student at Trinity College Dublin. Developer of Orsuun and Günsel.">
 <meta property="og:image" content="https://ulasardilbaran.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ulaş Ardıl Baran'ın sitesi: Orsuun oyununun ekran görüntüleri">
-<meta property="og:locale" content="tr_TR">
+<meta property="og:image:alt" content="Ulaş Ardıl Baran's site, showing screens from the game Orsuun">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ulaş Ardıl Baran">
-<meta name="twitter:description" content="Trinity College Dublin'de HPC yüksek lisans öğrencisi. Orsuun ve Günsel'in geliştiricisi.">
+<meta name="twitter:description" content="M.Sc. HPC student at Trinity College Dublin. Developer of Orsuun and Günsel.">
 <meta name="twitter:image" content="https://ulasardilbaran.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120C0A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='30' fill='%23FF8A4C'%3EUB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/SchibstedGrotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -220,7 +221,7 @@ const X=[
 ];
 const $=id=>document.getElementById(id),kok=document.documentElement,az=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let dil='tr';try{const k=localStorage.getItem('dil');if(k==='en'||k==='tr')dil=k}catch(e){}
+let dil='en';try{const k=localStorage.getItem('dil');if(k==='en'||k==='tr')dil=k}catch(e){}
 let cur=0,ek=0;
 const sb=P.map((p,i)=>{const b=el('button');b.append(el('b'),el('span'));b.onclick=()=>sec(i);$('secici').appendChild(b);return b});
 function tel(){
